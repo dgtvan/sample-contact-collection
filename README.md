@@ -42,10 +42,3 @@ one percent of the monthly allowance, and would need well over a century to fill
 
 A separate limit sits in front of all of this on purpose. Each person can send at most **5
 submissions per minute**, so nobody can flood the form or run the costs up.
-
-### Where the numbers come from
-
-These are estimates based on the published free allowances: 500 MB of database storage, 500,000
-server calls a month, 50,000 sign-in accounts, and 100 GB of website traffic. The submission
-figures assume the short text each form produces; the visitor figure assumes a first-time visit
-loading the whole site, so returning visitors cost far less.
