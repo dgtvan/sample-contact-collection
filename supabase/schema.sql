@@ -6,11 +6,8 @@ create table if not exists public.submissions (
   full_name      text        not null,
   email          text        not null,
   phone          text,
-  company        text,
   service_type   text        not null,
-  preferred_date date,
   budget_range   text,
-  notes          text,
   -- Salted SHA-256 of the submitter's IP. Used only to count recent submissions
   -- for the rate limit; the address itself is never stored.
   ip_hash        text
@@ -30,3 +27,10 @@ create policy "signed in staff can read submissions"
   for select
   to authenticated
   using (true);
+
+-- If the table was created before the form was trimmed, drop the fields it no
+-- longer collects:
+--   alter table public.submissions
+--     drop column if exists company,
+--     drop column if exists preferred_date,
+--     drop column if exists notes;

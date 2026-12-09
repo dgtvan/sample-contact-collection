@@ -74,11 +74,8 @@ Deno.serve(async (request) => {
     full_name: clean(payload.full_name, 120),
     email: clean(payload.email, 200).toLowerCase(),
     phone: clean(payload.phone, 40) || null,
-    company: clean(payload.company, 160) || null,
     service_type: clean(payload.service_type, 60),
-    preferred_date: clean(payload.preferred_date, 10) || null,
     budget_range: clean(payload.budget_range, 40) || null,
-    notes: clean(payload.notes, 2000) || null,
   }
 
   if (!row.full_name) return reply(400, { message: 'Please tell us your name.' })
@@ -88,8 +85,6 @@ Deno.serve(async (request) => {
     return reply(400, { message: 'Pick the service you are interested in.' })
   if (!ALLOWED_BUDGETS.includes(row.budget_range ?? ''))
     return reply(400, { message: 'Pick a budget from the list, or leave it blank.' })
-  if (row.preferred_date && !/^\d{4}-\d{2}-\d{2}$/.test(row.preferred_date))
-    return reply(400, { message: 'That start date is not a real date.' })
 
   const admin = createClient(
     Deno.env.get('SUPABASE_URL')!,

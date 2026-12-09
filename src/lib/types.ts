@@ -20,11 +20,8 @@ export interface LeadDraft {
   full_name: string
   email: string
   phone: string
-  company: string
   service_type: string
-  preferred_date: string
   budget_range: string
-  notes: string
   /** Hidden honeypot. Real people leave it empty. */
   website: string
 }
@@ -36,21 +33,15 @@ export interface Submission {
   full_name: string
   email: string
   phone: string | null
-  company: string | null
   service_type: string
-  preferred_date: string | null
   budget_range: string | null
-  notes: string | null
 }
 
 export const emptyDraft: LeadDraft = {
   full_name: '',
   email: '',
   phone: '',
-  company: '',
   service_type: '',
-  preferred_date: '',
   budget_range: '',
-  notes: '',
   website: '',
 }

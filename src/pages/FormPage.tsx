@@ -18,7 +18,6 @@ function validate(draft: LeadDraft): Errors {
   if (draft.phone.trim() && draft.phone.replace(/\D/g, '').length < 7)
     errors.phone = 'That phone number looks too short.'
   if (!draft.service_type) errors.service_type = 'Pick the service you are interested in.'
-  if (draft.notes.length > 2000) errors.notes = 'Please keep this under 2000 characters.'
   return errors
 }
 
@@ -180,22 +179,12 @@ export default function FormPage() {
             />
           </Field>
 
-          <Field id="company" label="Business name" optional>
-            <input
-              id="company"
-              className="field-input"
-              type="text"
-              autoComplete="organization"
-              value={draft.company}
-              onChange={(e) => set('company', e.target.value)}
-            />
-          </Field>
         </Fieldset>
 
         <Fieldset
           step="Step 2 of 2"
           title="What you are after"
-          description="A rough idea is enough. We will confirm the detail with you."
+          description="A rough idea is enough. We will confirm the detail with you by email."
         >
           <Field id="service_type" label="Service" error={errors.service_type}>
             <select
@@ -215,22 +204,6 @@ export default function FormPage() {
             </select>
           </Field>
 
-          <Field
-            id="preferred_date"
-            label="Preferred start date"
-            optional
-            hint="Leave blank if you are flexible."
-          >
-            <input
-              id="preferred_date"
-              className="field-input"
-              type="date"
-              value={draft.preferred_date}
-              aria-describedby="preferred_date-hint"
-              onChange={(e) => set('preferred_date', e.target.value)}
-            />
-          </Field>
-
           <Field id="budget_range" label="Budget" optional>
             <select
               id="budget_range"
@@ -247,24 +220,6 @@ export default function FormPage() {
             </select>
           </Field>
 
-          <Field
-            id="notes"
-            label="Anything else"
-            optional
-            hint={`${draft.notes.length} of 2000 characters`}
-            error={errors.notes}
-          >
-            <textarea
-              id="notes"
-              className="field-input min-h-32 resize-y"
-              rows={5}
-              maxLength={2000}
-              value={draft.notes}
-              aria-invalid={Boolean(errors.notes)}
-              aria-describedby={errors.notes ? 'notes-error' : 'notes-hint'}
-              onChange={(e) => set('notes', e.target.value)}
-            />
-          </Field>
         </Fieldset>
 
         {/* Honeypot. Hidden from people, tempting to bots. */}

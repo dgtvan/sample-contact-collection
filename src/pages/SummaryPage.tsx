@@ -5,7 +5,6 @@ import { supabase } from '../lib/supabase'
 import type { Submission } from '../lib/types'
 
 const dateTime = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' })
-const dateOnly = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' })
 
 export default function SummaryPage() {
   const [session, setSession] = useState<Session | null>(null)
@@ -120,7 +119,7 @@ function SubmissionList({ email }: { email: string }) {
     setError(null)
     const { data, error: queryError } = await supabase
       .from('submissions')
-      .select('id, created_at, full_name, email, phone, company, service_type, preferred_date, budget_range, notes')
+      .select('id, created_at, full_name, email, phone, service_type, budget_range')
       .order('created_at', { ascending: false })
       .limit(500)
 
@@ -228,27 +227,13 @@ function SubmissionCard({
           <span className="tabular-nums">{dateTime.format(new Date(row.created_at))}</span>
           <span aria-hidden="true">&middot;</span>
           <span className="break-all">{row.email}</span>
-          {row.company ? (
-            <>
-              <span aria-hidden="true">&middot;</span>
-              <span>{row.company}</span>
-            </>
-          ) : null}
         </div>
       </button>
 
       {open ? (
         <dl className="grid grid-cols-1 gap-x-6 gap-y-4 border-t border-line px-4 py-5 text-sm sm:grid-cols-2 sm:px-5">
           <Detail label="Phone" value={row.phone} />
-          <Detail label="Business name" value={row.company} />
-          <Detail
-            label="Preferred start"
-            value={row.preferred_date ? dateOnly.format(new Date(`${row.preferred_date}T00:00:00`)) : null}
-          />
           <Detail label="Budget" value={row.budget_range} />
-          <div className="sm:col-span-2">
-            <Detail label="Notes" value={row.notes} />
-          </div>
         </dl>
       ) : null}
     </li>
