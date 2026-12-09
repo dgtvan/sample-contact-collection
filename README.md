@@ -25,18 +25,34 @@ There is no public sign up — accounts are created by the site owner.
 
 Setup, deployment and how access is controlled are in [docs/technical.md](docs/technical.md).
 
-## Free tier usage
+## What the free plan gives you
 
-The whole thing runs at **$0**, well inside the free allowances.
+Everything runs at **$0 a month**. In practice the free limits are far larger than a small
+business will ever reach:
 
-| Service | Free allowance | What this app uses |
-| ------- | -------------- | ------------------ |
-| Supabase database | 500 MB | A single table of short text rows |
-| Supabase Auth | 50,000 monthly active users | A handful of staff accounts |
-| Supabase edge functions | 500,000 calls a month | One call per submission |
-| GitHub Pages | 1 GB site, 100 GB bandwidth a month | A ~300 KB static site |
-| GitHub Actions | 2,000 minutes a month, free for public repos | About a minute per deploy |
+| | How much it can handle |
+| --- | --- |
+| **Submissions stored** | About **1 million** before the database is full |
+| **Submissions a month** | About **500,000** |
+| **Visitors a month** | About **250,000** people opening the site |
+| **Staff accounts** | Effectively unlimited (the limit is 50,000) |
 
-One catch worth knowing: Supabase pauses free projects after seven days without activity, and
-resuming is manual. A scheduled workflow pings the database twice a week, which keeps the project
-awake on its own.
+To put that in perspective: a business receiving 20 enquiries a day would use about a tenth of
+one percent of the monthly allowance, and would need well over a century to fill the database.
+
+A separate limit sits in front of all of this on purpose. Each person can send at most **5
+submissions per minute**, so nobody can flood the form or run the costs up.
+
+### One thing to keep an eye on
+
+The database provider pauses free projects after **seven days with no activity**, and waking one
+up again has to be done by hand. The site handles this itself: a scheduled job checks in twice a
+week, which is enough to keep the project running. Nothing for you to do unless you turn that job
+off.
+
+### Where the numbers come from
+
+These are estimates based on the published free allowances: 500 MB of database storage, 500,000
+server calls a month, 50,000 sign-in accounts, and 100 GB of website traffic. The submission
+figures assume the short text each form produces; the visitor figure assumes a first-time visit
+loading the whole site, so returning visitors cost far less.
