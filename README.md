@@ -23,6 +23,24 @@ submitted through the form can be read by anyone — **please do not enter real 
 Only the 50 most recent submissions are kept; older ones are deleted automatically. There is no
 public sign up, so nobody can create further accounts.
 
+## Screenshots
+
+### The request form
+
+![The request form, filled in](docs/images/form-desktop.png)
+
+### On a phone
+
+<img src="docs/images/form-mobile.png" alt="The request form on a phone" width="320">
+
+### Signing in
+
+![The sign in screen for the submissions page](docs/images/sign-in.png)
+
+### The submissions page
+
+![The submissions page, listing recent requests](docs/images/submissions.png)
+
 ## Tech stack
 
 | Layer | Used |

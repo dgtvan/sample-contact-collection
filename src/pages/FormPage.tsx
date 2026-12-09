@@ -121,8 +121,7 @@ export default function FormPage() {
           Request a quote
         </h1>
         <p className="mt-3 max-w-prose text-muted">
-          Takes about two minutes. Fill in what you know and leave the rest blank. We will come back
-          to you by email, usually within one business day.
+          Takes about a minute. Fill in what you know and leave the rest blank.
         </p>
       </header>
 
@@ -199,7 +198,7 @@ export default function FormPage() {
         <Fieldset
           step="Step 2 of 2"
           title="What you are after"
-          description="A rough idea is enough. We will confirm the detail with you by email."
+          description="A rough idea is enough."
         >
           <Field id="service_type" label="Service" error={errors.service_type}>
             <select
