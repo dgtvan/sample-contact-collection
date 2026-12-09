@@ -53,6 +53,14 @@ supabase functions deploy submit-lead --no-verify-jwt
 `--no-verify-jwt` is needed because the form is used by people who are not signed in. The
 function does its own validation and rate limiting.
 
+After this first manual deploy, the
+[Deploy edge functions](.github/workflows/deploy-functions.yml) workflow takes over: any push to
+`main` that touches `supabase/functions/` redeploys the function. It needs two repository
+settings, listed under [Deploy](#4-deploy).
+
+`IP_SALT` stays out of CI on purpose. Set it once with `supabase secrets set`; it lives in the
+Supabase project, not in the repository.
+
 ### 3. Run it locally
 
 ```bash
@@ -64,16 +72,34 @@ npm run dev
 ### 4. Deploy
 
 In the repository: **Settings → Pages → Source: GitHub Actions**, then
-**Settings → Secrets and variables → Actions → Variables** and add:
+**Settings → Secrets and variables → Actions** and add:
 
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_ANON_KEY`
+**Variables**
 
-Both are public values; row level security is what protects the data. Push to `main` and the
-workflow builds and publishes.
+| Name | Where to find it |
+| ---- | ---------------- |
+| `VITE_SUPABASE_URL` | Project Settings → Data API → Project URL |
+| `VITE_SUPABASE_ANON_KEY` | Project Settings → API Keys → anon / public |
+| `SUPABASE_PROJECT_REF` | the id in your dashboard URL, `.../project/<ref>/...` |
 
-A second workflow pings the Data API twice a week, so the free Supabase project never pauses for
+**Secrets**
+
+| Name | Where to find it |
+| ---- | ---------------- |
+| `SUPABASE_ACCESS_TOKEN` | Supabase account settings → Access Tokens → Generate new token |
+
+The first two variables are public values that end up in the built JavaScript; row level
+security is what protects the data. The access token is a real credential — it can change
+anything in your Supabase account, so it goes in Secrets.
+
+Push to `main` and the workflows build the site and, when `supabase/functions/` changed,
+redeploy the edge function.
+
+A third workflow pings the Data API twice a week, so the free Supabase project never pauses for
 inactivity.
+
+`supabase/schema.sql` is the one thing with no automation: run it in the SQL Editor yourself when
+it changes.
 
 ## Local credentials
 
