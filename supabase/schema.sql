@@ -18,9 +18,6 @@ create index if not exists submissions_rate_limit_idx on public.submissions (ip_
 
 alter table public.submissions enable row level security;
 
--- Signed-in staff can read everything. There is no insert, update or delete policy,
--- so the public API cannot write or change rows at all. The submit-lead edge function
--- uses the service role key, which bypasses row level security.
 -- Keep only the 50 most recent submissions. This is a public demo: the cap keeps the
 -- table small, bounds how long anything typed into the form stays around, and means spam
 -- ages out on its own.
@@ -48,6 +45,9 @@ create trigger submissions_keep_recent
   for each statement
   execute function public.keep_recent_submissions();
 
+-- Signed-in staff can read everything. There is no insert, update or delete policy,
+-- so the public API cannot write or change rows at all. The submit-lead edge function
+-- uses the service role key, which bypasses row level security.
 drop policy if exists "signed in staff can read submissions" on public.submissions;
 create policy "signed in staff can read submissions"
   on public.submissions
