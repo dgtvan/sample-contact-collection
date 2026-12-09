@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Layout: one column, max 65ch of reading width, fields grouped into labelled sections. */
+:root {
+  --canvas: 246 247 245;
+  --surface: 255 255 255;
+  --line: 219 226 223;
+  --ink: 22 38 36;
+  --muted: 97 116 112;
+  --accent: 16 94 88;
+  --accent-soft: 229 240 238;
+  --caution: 146 94 10;
+  --caution-soft: 252 244 228;
+  --danger: 158 44 40;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --canvas: 13 22 21;
+    --surface: 21 33 31;
+    --line: 45 62 59;
+    --ink: 232 238 236;
+    --muted: 150 169 164;
+    --accent: 94 198 184;
+    --accent-soft: 26 50 48;
+    --caution: 226 180 96;
+    --caution-soft: 48 40 22;
+    --danger: 240 138 132;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --canvas: 13 22 21;
+  --surface: 21 33 31;
+  --line: 45 62 59;
+  --ink: 232 238 236;
+  --muted: 150 169 164;
+  --accent: 94 198 184;
+  --accent-soft: 26 50 48;
+  --caution: 226 180 96;
+  --caution-soft: 48 40 22;
+  --danger: 240 138 132;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-canvas font-body text-ink antialiased;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+
+  .field-input {
+    @apply block w-full rounded-lg border border-line bg-surface px-3.5 py-3 text-base text-ink
+      placeholder:text-muted/70 transition-colors
+      focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25;
+    min-height: 48px;
+  }
+
+  .field-hint {
+    @apply mt-1.5 text-sm text-muted;
+  }
+
+  .field-error {
+    @apply mt-1.5 flex items-start gap-1.5 text-sm font-medium text-danger;
+  }
+
+  .btn-primary {
+    @apply inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3.5
+      text-base font-semibold text-canvas transition-opacity
+      hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto;
+    min-height: 48px;
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface
+      px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent;
+    min-height: 44px;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

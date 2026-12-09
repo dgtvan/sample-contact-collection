@@ -1,0 +1,32 @@
+-- Run this once in the Supabase dashboard: SQL Editor -> New query -> Run.
+
+create table if not exists public.submissions (
+  id             uuid primary key default gen_random_uuid(),
+  created_at     timestamptz not null default now(),
+  full_name      text        not null,
+  email          text        not null,
+  phone          text,
+  company        text,
+  service_type   text        not null,
+  preferred_date date,
+  budget_range   text,
+  notes          text,
+  -- Salted SHA-256 of the submitter's IP. Used only to count recent submissions
+  -- for the rate limit; the address itself is never stored.
+  ip_hash        text
+);
+
+create index if not exists submissions_created_at_idx on public.submissions (created_at desc);
+create index if not exists submissions_rate_limit_idx on public.submissions (ip_hash, created_at desc);
+
+alter table public.submissions enable row level security;
+
+-- Signed-in staff can read everything. There is no insert, update or delete policy,
+-- so the public API cannot write or change rows at all. The submit-lead edge function
+-- uses the service role key, which bypasses row level security.
+drop policy if exists "signed in staff can read submissions" on public.submissions;
+create policy "signed in staff can read submissions"
+  on public.submissions
+  for select
+  to authenticated
+  using (true);
