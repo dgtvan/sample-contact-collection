@@ -140,6 +140,9 @@ function SubmissionList({ email }: { email: string }) {
           <p className="mt-1 text-sm text-muted">Signed in as {email}</p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Link className="btn-quiet" to="/">
+            Request form
+          </Link>
           <button className="btn-quiet" type="button" onClick={() => void load()}>
             Refresh
           </button>
