@@ -8,7 +8,20 @@ public; page two shows everything that has been sent, to signed-in staff only.
 **https://dgtvan.github.io/sample-contact-collection/**
 
 The submissions page is at [`/#/summary`](https://dgtvan.github.io/sample-contact-collection/#/summary).
-There is no public sign up — accounts are created by the site owner.
+
+## Try it
+
+Sign in to the submissions page with:
+
+| | |
+| --- | --- |
+| **Account** | `sample1@mail.com` |
+| **Password** | `123456` |
+
+This is a demonstration site, not a real business. The sign in above is public, so anything
+submitted through the form can be read by anyone — **please do not enter real contact details**.
+Only the 50 most recent submissions are kept; older ones are deleted automatically. There is no
+public sign up, so nobody can create further accounts.
 
 ## Tech stack
 

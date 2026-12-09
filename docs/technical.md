@@ -36,6 +36,16 @@ People behind one shared connection (an office, a mobile network) share a limit.
 that should not affect real use, and the message asks them to wait a minute rather than failing
 silently.
 
+## Retention
+
+An `after insert` trigger on `submissions` deletes everything beyond the 50 newest rows, so the
+table cannot grow without bound and anything typed into the form ages out on its own. On a public
+demo this doubles as spam control: a flood pushes itself off the end.
+
+One consequence worth knowing: the rate limit counts rows inside the last 60 seconds, so rows
+deleted by the trigger no longer count toward it. Reaching that state needs more than 50
+submissions a minute across many addresses, which the per-address limit already makes hard.
+
 A hidden honeypot field catches simple bots. When it is filled in, the function answers `200` and
 writes nothing, so the bot gets no signal that it was caught.
 

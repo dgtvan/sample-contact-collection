@@ -163,10 +163,12 @@ function SubmissionList({ email }: { email: string }) {
           This is a public demo site
         </h2>
         <p className="mt-2 max-w-prose text-sm leading-relaxed text-ink/90">
-          Anyone on the internet can use the request form, and submissions appear here exactly as
-          they were typed. Nothing is reviewed, moderated or verified before you see it, so treat
-          every entry below as unchecked. If you come across something offensive or inappropriate,
-          please let me know and I will remove it.
+          Anyone on the internet can use the request form, and the sign in for this page is
+          published openly, so anyone can read what follows. Submissions appear exactly as they
+          were typed: nothing is reviewed, moderated or verified, so treat every entry below as
+          unchecked. Only the 50 most recent are kept and older ones are deleted automatically.
+          If you come across something offensive or inappropriate, please let me know and I will
+          remove it.
         </p>
       </aside>
 

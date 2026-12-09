@@ -21,6 +21,33 @@ alter table public.submissions enable row level security;
 -- Signed-in staff can read everything. There is no insert, update or delete policy,
 -- so the public API cannot write or change rows at all. The submit-lead edge function
 -- uses the service role key, which bypasses row level security.
+-- Keep only the 50 most recent submissions. This is a public demo: the cap keeps the
+-- table small, bounds how long anything typed into the form stays around, and means spam
+-- ages out on its own.
+create or replace function public.keep_recent_submissions()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  delete from public.submissions
+  where id in (
+    select id
+    from public.submissions
+    order by created_at desc, id desc
+    offset 50
+  );
+  return null;
+end;
+$$;
+
+drop trigger if exists submissions_keep_recent on public.submissions;
+create trigger submissions_keep_recent
+  after insert on public.submissions
+  for each statement
+  execute function public.keep_recent_submissions();
+
 drop policy if exists "signed in staff can read submissions" on public.submissions;
 create policy "signed in staff can read submissions"
   on public.submissions

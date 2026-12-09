@@ -92,9 +92,9 @@ export default function FormPage() {
           <p className="text-sm font-semibold uppercase tracking-wider text-accent">Received</p>
           <h1 className="mt-2 font-display text-3xl text-ink">Thank you, {draft.full_name}.</h1>
           <p className="mt-3 max-w-prose text-muted">
-            Your request is with us. We will reply to{' '}
-            <span className="font-medium text-ink">{draft.email}</span>, usually within one business
-            day.
+            Your request has been saved and now appears on the submissions page. This is a
+            demonstration site, so nobody will reply to{' '}
+            <span className="font-medium text-ink">{draft.email}</span>.
           </p>
           <button
             type="button"
@@ -125,6 +125,21 @@ export default function FormPage() {
           to you by email, usually within one business day.
         </p>
       </header>
+
+      <aside
+        className="mb-8 rounded-xl border border-caution/40 bg-caution-soft p-5"
+        aria-labelledby="demo-notice"
+      >
+        <h2 id="demo-notice" className="font-display text-lg text-ink">
+          This is a demonstration site
+        </h2>
+        <p className="mt-2 max-w-prose text-sm leading-relaxed text-ink/90">
+          It is not a real business and nobody will reply to you. The sign in for the submissions
+          page is published openly, so treat anything you type here as public:{' '}
+          <span className="font-medium">please do not enter real contact details.</span> Only the
+          50 most recent submissions are kept; older ones are deleted automatically.
+        </p>
+      </aside>
 
       <form className="flex flex-col gap-6" noValidate onSubmit={handleSubmit}>
         <Fieldset
