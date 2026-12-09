@@ -30,9 +30,16 @@ export default function SummaryPage() {
   return session ? <SubmissionList email={session.user.email ?? ''} /> : <SignIn />
 }
 
+/**
+ * The demo account is public, so the sign in starts filled in: a visitor presses one
+ * button instead of being handed an address and a password to copy.
+ */
+const DEMO_EMAIL = 'sample1@mail.com'
+const DEMO_PASSWORD = '123456'
+
 function SignIn() {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
+  const [email, setEmail] = useState(DEMO_EMAIL)
+  const [password, setPassword] = useState(DEMO_PASSWORD)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -57,7 +64,8 @@ function SignIn() {
         <p className="text-sm font-semibold uppercase tracking-wider text-accent">Staff only</p>
         <h1 className="mt-2 font-display text-2xl text-ink">Sign in to see submissions</h1>
         <p className="mt-2 text-sm text-muted">
-          Accounts are created by the site owner. There is no public sign up.
+          This is a demonstration, so a staff account is already filled in below. Just press Sign
+          in. On a real site, accounts are created by the owner and there is no public sign up.
         </p>
 
         <form className="mt-6 flex flex-col gap-5" onSubmit={handleSubmit}>
