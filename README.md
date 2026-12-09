@@ -43,13 +43,6 @@ one percent of the monthly allowance, and would need well over a century to fill
 A separate limit sits in front of all of this on purpose. Each person can send at most **5
 submissions per minute**, so nobody can flood the form or run the costs up.
 
-### One thing to keep an eye on
-
-The database provider pauses free projects after **seven days with no activity**, and waking one
-up again has to be done by hand. The site handles this itself: a scheduled job checks in twice a
-week, which is enough to keep the project running. Nothing for you to do unless you turn that job
-off.
-
 ### Where the numbers come from
 
 These are estimates based on the published free allowances: 500 MB of database storage, 500,000

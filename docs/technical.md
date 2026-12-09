@@ -114,8 +114,16 @@ workflow. Skip them and deploy the function from the dashboard instead.
 | `supabase/functions/**` | Redeployed, if the two repository settings above exist |
 | `supabase/schema.sql` | Never — run it in the SQL Editor yourself |
 
-A third workflow pings the Data API twice a week so the free Supabase project never pauses for
-inactivity.
+### Keeping the database awake
+
+Supabase pauses free projects after seven days without activity, and resuming one is manual.
+[`keepalive.yml`](../.github/workflows/keepalive.yml) runs every Monday and Thursday and reads a
+single row from `submissions`. That request goes through PostgREST to Postgres, so it counts as
+real database activity; row level security makes the response an empty list, which is fine. It
+retries three times before failing, so one bad night does not raise a false alarm.
+
+It needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` — the same two repository variables the
+site build uses. Run it by hand from the Actions tab to check it works.
 
 ## Local credentials
 
