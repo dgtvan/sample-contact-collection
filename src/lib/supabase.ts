@@ -10,10 +10,17 @@ if (!url || !anonKey) {
 }
 
 /**
+ * The dashboard shows the REST endpoint as `<project>.supabase.co/rest/v1/`, which is
+ * easy to paste in whole. The client appends its own paths, so trim anything after the
+ * project host.
+ */
+const projectUrl = url.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '')
+
+/**
  * Both values are public by design. Reading submissions is blocked by row level
  * security, and writing goes through the submit-lead edge function.
  */
-export const supabase = createClient(url, anonKey)
+export const supabase = createClient(projectUrl, anonKey)
 
-export const SUBMIT_ENDPOINT = `${url}/functions/v1/submit-lead`
+export const SUBMIT_ENDPOINT = `${projectUrl}/functions/v1/submit-lead`
 export const SUPABASE_ANON_KEY = anonKey
