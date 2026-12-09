@@ -3,25 +3,13 @@
 A working demonstration built from your brief, not a mock-up. Everything shown here is live
 and running.
 
-## What it does
+## See it for yourself
 
-**Page one — the request form.** A short form that asks for a name, an address to reply to, an
-optional phone number, which service the customer is interested in, and a rough budget. It is
-built for phones first: one column, large touch targets, and the right keyboard for each field.
+**https://dgtvan.github.io/sample-contact-collection/**
 
-**Page two — the summary.** A list of everything that has come in, newest first. Tap any entry to
-see the full detail. There is a print button for keeping a paper copy. This page is private: a
-visitor must sign in, and only accounts you create can get in. There is no public sign up, so
-nobody can let themselves in.
-
-## What is already handled
-
-**Spam.** Each visitor can send at most five requests a minute. Anything beyond that is politely
-asked to wait. A hidden trap field catches automated bots without bothering real people.
-
-**Privacy.** Customer details are stored in a proper database rather than emailed around, and only
-signed-in staff can read them. The demonstration keeps only the fifty most recent entries and
-deletes older ones by itself.
+The demonstration is online and ready. The first page is the request form. The summary page is
+reached from the Staff sign in link at the bottom, and it arrives already filled in, so getting
+there takes a single click with nothing to type or remember.
 
 ## Tech stack
 
@@ -55,12 +43,6 @@ one percent of the monthly allowance, and would need well over a century to fill
 
 A separate limit sits in front of all of this on purpose. Each person can send at most **5
 submissions per minute**, so nobody can flood the form or run the costs up.
-
-## Seeing it for yourself
-
-The demonstration is online and ready. I can send you the address as soon as we are able to
-exchange messages. The sign-in screen arrives already filled in, so getting to the summary page
-takes a single click, with nothing to type or remember.
 
 ## What happens next
 
